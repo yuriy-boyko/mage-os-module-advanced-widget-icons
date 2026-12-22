@@ -1,0 +1,54 @@
+{
+    "name": "mage-os/module-advanced-widget-icons",
+    "description": "An icon field with a searchable picker for the widget parameters and repeatable rows of mage-os/module-advanced-widget",
+    "type": "magento2-module",
+    "license": [
+        "MIT"
+    ],
+    "require": {
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "^103.0.7",
+        "magento/module-backend": "^102.0.7",
+        "magento/module-ui": "^101.2.7",
+        "mage-os/module-advanced-widget": "^2.0",
+        "mage-os/module-icons": "^0.1"
+    },
+    "require-dev": {
+        "bitexpert/phpstan-magento": "^0.45",
+        "magento/magento-coding-standard": "*",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.5"
+    },
+    "authors": [
+        {
+            "name": "Yuriy Boyko",
+            "email": "info@yuriy-boyko.com"
+        }
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageOS\\AdvancedWidgetIcons\\": ""
+        }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/"
+        }
+    ],
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "magento/composer-dependency-version-audit-plugin": false,
+            "magento/magento-composer-installer": false,
+            "phpstan/extension-installer": true
+        },
+        "audit": {
+            "abandoned": "report"
+        }
+    }
+}

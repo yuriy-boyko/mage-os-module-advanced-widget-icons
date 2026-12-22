@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+use MageOS\AdvancedWidgetIcons\Block\Adminhtml\IconField;
+use Magento\Backend\Block\Template;
+
+/** @var Template $block printed by Repeatable::addCustomField(), which can't use another block class */
+?>
+<?= /* @noEscape */ $block->getLayout()->createBlock(IconField::class)->addData([
+    'fieldName' => $block->getData('fieldName'),
+    'parameterName' => $block->getData('parameterName'),
+    'fieldData' => $block->getData('fieldData'),
+    'htmlName' => $block->getData('htmlName'),
+    'isModal' => $block->getData('isModal'),
+])->toHtml() ?>

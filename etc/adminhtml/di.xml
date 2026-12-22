@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- the field type "icon" of rows and of single parameters (ParameterField extends this class) -->
+    <type name="MageOS\AdvancedWidget\Block\Adminhtml\Renderer\Repeatable">
+        <arguments>
+            <argument name="customFields" xsi:type="array">
+                <item name="iconFields" xsi:type="array">
+                    <item name="type" xsi:type="string">icon</item>
+                    <item name="component" xsi:type="string">MageOS_AdvancedWidgetIcons/js/field/icon</item>
+                    <item name="template" xsi:type="string">MageOS_AdvancedWidgetIcons::field/icon.phtml</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

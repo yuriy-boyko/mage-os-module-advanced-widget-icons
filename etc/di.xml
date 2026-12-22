@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- the icons of Hyvä; MageOS_Icons skips these paths when Hyva_Theme isn't enabled -->
+    <type name="MageOS\Icons\Model\IconSets">
+        <arguments>
+            <argument name="sets" xsi:type="array">
+                <item name="lucide" xsi:type="array">
+                    <item name="paths" xsi:type="array">
+                        <item name="hyva" xsi:type="string">Hyva_Theme::svg/lucide</item>
+                    </item>
+                </item>
+                <item name="heroicons-outline" xsi:type="array">
+                    <item name="label" xsi:type="string">Heroicons Outline</item>
+                    <item name="sortOrder" xsi:type="number">20</item>
+                    <item name="prefix" xsi:type="string">heroicons/outline</item>
+                    <item name="path" xsi:type="string">Hyva_Theme::svg/heroicons/outline</item>
+                    <item name="tags" xsi:type="string">MageOS_AdvancedWidgetIcons::etc/icon-tags/heroicons.json</item>
+                </item>
+                <item name="heroicons-solid" xsi:type="array">
+                    <item name="label" xsi:type="string">Heroicons Solid</item>
+                    <item name="sortOrder" xsi:type="number">30</item>
+                    <item name="prefix" xsi:type="string">heroicons/solid</item>
+                    <item name="path" xsi:type="string">Hyva_Theme::svg/heroicons/solid</item>
+                    <item name="tags" xsi:type="string">MageOS_AdvancedWidgetIcons::etc/icon-tags/heroicons.json</item>
+                </item>
+                <item name="theme" xsi:type="array">
+                    <item name="paths" xsi:type="array">
+                        <item name="hyva" xsi:type="string">Hyva_Theme::svg</item>
+                    </item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

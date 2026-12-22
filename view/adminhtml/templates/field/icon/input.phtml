@@ -1,0 +1,42 @@
+<?php
+declare(strict_types=1);
+
+use MageOS\AdvancedWidgetIcons\Block\Adminhtml\IconField;
+use Magento\Framework\Escaper;
+
+/** @var IconField $block */
+/** @var Escaper $escaper */
+
+// names from the widget's own code, printed as in the templates of MageOS_AdvancedWidget: escapeHtmlAttr() also encodes
+// the brackets, and ParameterField looks for "<name>[<%- data.index %>][<field>]" in this HTML
+$fieldName = $block->getFieldName();
+$parameterName = (string)$block->getData('parameterName');
+$htmlName = (string)$block->getData('htmlName');
+$rowName = 'parameters[' . $parameterName . '][<%- data.index %>][' . $fieldName . ']';
+$requiredClass = $block->isRequired() ? 'required-entry _required valid' : '';
+// this is a mage/template: <%- %> is filled in for each row. "<%" in the JSON is impossible, "<" is escaped
+?>
+<div class="mageos-icon-field" data-icon-config="<?= $escaper->escapeHtmlAttr($block->getConfigJson()) ?>">
+    <div class="mageos-icon-chosen">
+        <span class="mageos-icon-preview"></span>
+        <span class="mageos-icon-name"></span>
+        <button type="button" class="mageos-icon-remove" title="<?= $escaper->escapeHtmlAttr(__('Remove icon')) ?>">
+            <span><?= $escaper->escapeHtml(__('Remove icon')) ?></span>
+        </button>
+    </div>
+    <button type="button" class="action-default scalable mageos-icon-select">
+        <span><?= $escaper->escapeHtml(__('Select Icon')) ?></span>
+    </button>
+    <input data-field="<?= /* @noEscape */ $fieldName ?>"
+           <?php if ($block->getData('isModal')): ?>
+           data-name="<?= /* @noEscape */ $rowName ?>"
+           <?php endif; ?>
+           data-type="icon"
+           name="<?= /* @noEscape */ $htmlName ?>[<%- data.index %>][<?= /* @noEscape */ $fieldName ?>]"
+           type="hidden"
+           value="<%- data.<?= /* @noEscape */ $fieldName ?> %>"
+           <?php if ($block->isRequired()): ?>
+           aria-invalid="false"
+           <?php endif; ?>
+           class="widget-option mageos-icon-input <?= /* @noEscape */ $requiredClass ?>" />
+</div>
